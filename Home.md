@@ -64,6 +64,7 @@ flowchart TB
 | Pagina | Cosa trovi |
 |---|---|
 | [Servizi](Servizi) | Ogni servizio esterno: cosa fa, dove si configura, quanto costa |
+| [Database](Database) | Le tabelle di Supabase: come sono collegate, a cosa servono, chi le vede, la pulizia automatica |
 | [Percorsi](Percorsi) | Cosa succede passo per passo: spesa migliore, notifiche, accesso |
 | [Aggiornamenti e APK](Aggiornamenti-e-APK) | Come arriva una modifica sui telefoni, come si costruisce l'APK |
 | [Codice](Codice) | Le cartelle del repository e i file principali |
