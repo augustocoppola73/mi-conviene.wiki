@@ -3,6 +3,7 @@
 - [Home](Home)
 - [Servizi](Servizi)
 - [Database](Database)
+- [Progetto Gruppi](Progetto-Gruppi)
 - [Percorsi](Percorsi)
 - [Aggiornamenti e APK](Aggiornamenti-e-APK)
 - [Codice](Codice)
