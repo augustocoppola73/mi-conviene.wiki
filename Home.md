@@ -66,13 +66,15 @@ flowchart TB
 | [Servizi](Servizi) | Ogni servizio esterno: cosa fa, dove si configura, quanto costa |
 | [Database](Database) | Le tabelle di Supabase: come sono collegate, a cosa servono, chi le vede, la pulizia automatica |
 | [Percorsi](Percorsi) | Cosa succede passo per passo: spesa migliore, notifiche, accesso |
+| [Progetto Gruppi](Progetto-Gruppi) | Feste, cene, coinquilini: liste condivise, "Lo prendo io", conti e modalità partecipante |
+| [Novità di ottobre](Novita-di-ottobre) | Cosa è cambiato dall'8 al 14 ottobre 2026 |
 | [Aggiornamenti e APK](Aggiornamenti-e-APK) | Come arriva una modifica sui telefoni, come si costruisce l'APK |
 | [Codice](Codice) | Le cartelle del repository e i file principali |
 | [Chiavi e segreti](Chiavi-e-segreti) | Dove stanno le chiavi, cosa non va mai su GitHub |
 
 ## In breve
 
-- **App**: Expo / React Native, una sola base di codice per Android e web.
+- **App**: Expo / React Native, una sola base di codice per Android e web. Menu in basso: **Lista · Vicino a me · Salvadanaio · Altro** (Profilo e Volantini stanno in Altro).
 - **Motore**: TypeScript dentro l'app (`frontend/src/engine`), verificato con test "golden" contro il motore Python originale (`backend`).
 - **Indirizzo web**: https://mi-conviene.augustocoppola.workers.dev
 - **APK**: https://raw.githubusercontent.com/augustocoppola73/mi-conviene/apk/MiConviene.apk

@@ -1,5 +1,7 @@
 # Progetto Gruppi (issue #3)
 
+> **Stato al 14 ottobre 2026**: fasi F1–F5 fatte e provate, F6 in parte (archivio sì, riattivazione e pulizia automatica rimandate), più la **modalità partecipante** (#23). Dettagli in fondo.
+
 Liste condivise non solo in famiglia: una festa, una cena, una gita. Decisioni prese il 9 ottobre 2026.
 
 ## Decisioni
@@ -92,3 +94,30 @@ erDiagram
 | F6 | Archivio, pulizia automatica, account anonimi | in parte | no |
 
 Ogni fase si prova prima di passare alla successiva.
+
+## Com'è venuto (14 ottobre 2026)
+
+| Fase | Issue | Stato |
+|---|---|---|
+| F1 Struttura e regole di accesso | #12 | ✅ |
+| F2 Inviti (scadenza, approvazione in famiglia, revoca, ingresso dal browser, "Sono Luca, rientro") | #13 | ✅ |
+| F3 Gruppi evento, lista in tempo reale, "Lo prendo io" | #14 | ✅ |
+| F3b La lista del gruppo nella scheda Lista; chi aggiunge (tutti / solo chi l'ha creato, gli altri propongono); la mia parte nella mia spesa; scontrino diviso tra me e il gruppo | #21 | ✅ |
+| F4 "Cosa conviene prendere a me?" | #15 | ✅ |
+| F5 Conti: a fine spesa chi ha comprato corregge lo scontrino (righe o totale) e lo manda al gruppo; i conti si aggiornano man mano; "Luca dà 1 €, Mario riceve 23 €"; una famiglia è un conto solo | #16 | ✅ |
+| F6 Chi esce per ultimo **archivia**; Profilo › Gruppi › Archiviati con Ripristina / Elimina | #17 | ✅ in parte (riattivazione con nuovi inviti: rimandata) |
+| Modalità partecipante | #23 | ✅ |
+
+Differenze rispetto al piano:
+- La lista dei gruppi sta nella scheda **Lista** come chip ("🧺 La mia lista · 🎉 Festa · ＋ Nuovo gruppo"), non in un menu a tendina.
+- Il gruppo dura **Sempre** (gruppo fisso), **Oggi** o fino a un giorno scelto col calendario.
+- I prodotti del gruppo che prendo io entrano nella mia spesa ma **non nel mio Salvadanaio**: vanno nei conti del gruppo.
+
+## Modalità partecipante (#23)
+
+Chi entra con l'invito a un **gruppo** senza aver mai usato l'app per sé (lista vuota, nessun preferito, nessun budget, Salvadanaio vuoto):
+- ha tutto quello che serve al gruppo: lista e proposte, "Lo prendo io", la sua parte nella sua lista, Trova la spesa migliore, spesa in corso, conti;
+- **Vicino a me**, **Salvadanaio**, **Risparmio carburante**, **Volantini**, **Ricette**, **Spesa abituale**, **Nuovo gruppo** restano **visibili ma ingrigiti** (🔒); un tocco apre "È nell'app completa" con cosa fanno;
+- **Usa l'app completa** (gratis, un tocco) sblocca tutto; gruppi e liste restano.
+
+I ruoli stanno in `frontend/src/features.ts` (`completo`, `partecipante`): per aggiungerne altri basta toccare `FEATURES` e `LOCKED`. Il modello economico (gratis, Premium, pubblicità) è una decisione separata.

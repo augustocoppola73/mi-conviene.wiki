@@ -1,9 +1,9 @@
 # Database (Supabase)
 
-Il database è un Postgres su Supabase. Le tabelle stanno nello schema `public`; gli account nello schema `auth` (gestito da Supabase). Il codice che le crea è in `supabase/schema.sql` più le patch `patch_001` … `patch_005`.
+Il database è un Postgres su Supabase. Le tabelle stanno nello schema `public`; gli account nello schema `auth` (gestito da Supabase). Il codice che le crea è in `supabase/schema.sql` più le patch `patch_001` … `patch_019` (prove in `supabase/tests/`).
 
 **Tre regole di fondo**
-1. Ognuno vede i dati suoi; la **famiglia** condivide spesa in corso, lista, ricette, reparti, salvadanaio e storico.
+1. Ognuno vede i dati suoi; la **famiglia** condivide spesa in corso, lista, ricette, reparti, salvadanaio e storico. I **gruppi** (feste, cene, coinquilini) condividono solo le loro liste, spese e conti: mai salvadanaio, storico o ricette.
 2. I **dati pubblici** (prezzi, carburanti) li leggono tutti, ma li scrive solo il robot notturno con la chiave segreta.
 3. Lo **spazio resta sotto controllo**: dove si può si sovrascrive, e le tabelle che crescono si potano da sole.
 
@@ -73,7 +73,25 @@ erDiagram
 | `savings` | Il **salvadanaio**: a fine spesa, quanto hai speso e risparmiato; `verified` se confermato con lo scontrino | Io e la famiglia (solo io cancello) |
 | `history` | Lo **storico** delle spese confermate: abitudini e budget suggerito | Io e la famiglia |
 | `recipes` | Le **ricette** personali o importate da link, condivise in famiglia | Io e la famiglia |
-| `aisles` | L'**ordine dei reparti** imparato per ogni negozio, così la lista segue il percorso tra gli scaffali | La famiglia |
+| `aisles` | L'**ordine dei reparti** imparato per ogni negozio (robusto ai prodotti dimenticati e ripresi dopo), usato anche dalla Lista per il primo preferito | La famiglia |
+
+Colonne aggiunte a `shops`: `stops` (le **tappe** della spesa in due negozi; `by` = chi ha preso una parte con "Ti do una mano"), `taken_by.request` / `declined` (richieste di prendere la spesa). `shops.group_receipts`: gli scontrini per i gruppi nati da quella spesa.
+
+### Gruppi (patch 010–017)
+| Tabella | A cosa serve | Chi la vede |
+|---|---|---|
+| `families` | Ora sia la **famiglia** (`kind = famiglia`) sia i **gruppi** (`kind = evento`), con nome, emoji, data, chi aggiunge (`add_policy`: tutti / solo chi l'ha creato), `archived_at` | I membri |
+| `group_members` | Chi è nel gruppo, ruolo (proprietario / membro), notifiche silenziate, escluso dalla divisione | I membri |
+| `group_invites` · `invite_attempts` | **Inviti** con scadenza, usi, revoca; tentativi (contro chi prova codici a caso) | Chi li ha creati / il database |
+| `group_join_requests` | Richieste di entrare in **famiglia** da approvare | Proprietario e richiedente |
+| `group_lists` · `group_list_items` | La **lista del gruppo**, una riga per prodotto: stato (proposto, da prendere, preso, mancava) e chi lo prende ("Lo prendo io") | I membri |
+| `group_expenses` · `group_settlements` | **Conti**: scontrini del gruppo (da confermare / confermati, con righe) e pareggi ("Luca dà 12 € a Mario") | I membri |
+
+### Prodotti scritti a mano (patch 018–019)
+| Tabella | A cosa serve | Chi la vede |
+|---|---|---|
+| `custom_prices` | **Prezzo per negozio** dei prodotti scritti a mano (`custom:…`), della famiglia o della persona | Letti da tutti con `custom_prices_all` (l'ultimo per negozio, con "è mio"); scritti con `save_custom_price` |
+| `community_products` · `community_product_users` | Il **catalogo di tutti** dei prodotti scritti a mano: nome, reparto, quante persone l'hanno aggiunto. Filtro sui nomi (`custom_name_ok`: niente parolacce, link, numeri di telefono) | Tutti (scritti con `register_custom_product`) |
 
 ### Prezzi e carburanti
 | Tabella | A cosa serve | Chi la scrive |
@@ -101,6 +119,12 @@ erDiagram
 | `send_family_notification`, `trg_shop_notify`, `trg_family_list_notify`, `test_my_notification` | Le notifiche (vedi [Percorsi](Percorsi)) |
 | `trim_history`, `trim_savings`, `trim_shops`, `trim_user_prices` | **Pulizia automatica** a ogni inserimento (sotto) |
 | `nightly_cleanup` | **Pulizia notturna**, chiamata dal robot dei prezzi |
+| `create_invite`, `invite_preview`, `join_with_invite`, `revoke_invite`, `decide_join_request`, `rejoin_as` | **Inviti**: crea, anteprima, entra, revoca, approva; rientra come te stesso |
+| `create_group`, `update_group`, `leave_group`, `my_groups`, `my_archived_groups`, `restore_group`, `delete_group` | **Gruppi**: chi esce per ultimo **archivia** (non cancella); si ripristinano o si cancellano da Profilo › Gruppi |
+| `my_group_items`, `shop_group_sync` | I prodotti che prendo io per i gruppi; a fine spesa li segna presi e prepara lo scontrino del gruppo |
+| `confirm_group_expense`, `group_balances`, `settle_group`, `set_split_excluded` | **Conti**: conferma scontrino (righe o totale), saldi (una famiglia = un conto), pareggio, escludere qualcuno |
+| `trg_group_item_guard`, `trg_group_*_notify` | Regole sulla lista del gruppo e avvisi del gruppo |
+| `save_custom_price`, `custom_prices_all`, `register_custom_product`, `custom_name_ok` | **Prodotti scritti a mano**: prezzi per negozio e catalogo di tutti |
 
 ## Pulizia automatica
 
@@ -117,6 +141,6 @@ erDiagram
 
 Cancellando un utente in **Authentication › Users** spariscono da sole tutte le sue righe (profilo, liste, spese, salvadanaio, ricette, telefoni, prezzi visti). La famiglia resta per gli altri membri.
 
-## Numeri di oggi (8 ottobre 2026)
+## Numeri di oggi (14 ottobre 2026)
 
-2 profili (Augusto e Moira) in 1 famiglia · 1 telefono registrato per le notifiche · 37 prezzi Open Prices · 20.950 distributori.
+4 profili · 1 famiglia · 2 gruppi attivi · 2 telefoni registrati per le notifiche · 6 voci nel Salvadanaio · 37 prezzi Open Prices · 39 prezzi visti · 5 prodotti scritti a mano nel catalogo di tutti (5 prezzi) · 20.908 distributori.

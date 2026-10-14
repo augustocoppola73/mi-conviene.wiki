@@ -18,10 +18,17 @@ flowchart LR
 
 | Percorso | Cosa contiene |
 |---|---|
-| `src/app/(tabs)/` | Le schede: **Lista**, **Vicino a me**, **Salvadanaio**, **Profilo** (Risultati è nascosta e si apre dalla Lista) |
+| `src/app/(tabs)/` | Le schede: **Lista**, **Vicino a me**, **Salvadanaio**, **Altro** (da qui **Profilo** e **Volantini**); Risultati si apre dalla Lista |
+| `src/app/spesa.tsx` · `gruppo/[id].tsx` · `volantini.tsx` · `ricette.tsx` | Spesa in corso (card), pagina del gruppo (Lista / Conti), volantini, ricette |
+| `src/engine/split.ts` | Spesa in **due negozi** e "Ti do una mano" (test: `scripts/test_split.ts`) |
+| `src/cloud/groups.ts` · `src/groupShare.ts` | **Gruppi**: lista, proposte, "Lo prendo io", conti e pareggio; la parte per i gruppi nella mia spesa |
+| `src/features.ts` | **Ruoli** (completo / partecipante) e funzioni bloccate; `components/LockedSheet` |
+| `src/productIcons.ts` · `src/productEmoji.ts` · `src/foodShapes.ts` · `components/ProductIcon` | **Icone dei prodotti**: una per prodotto, stile confezione vera; prodotti scritti a mano per somiglianza, parole chiave o iniziale |
+| `assets/food/` · `scripts/build_food_icons.ts` | Le immagini delle icone (Fluent Emoji di Microsoft, MIT, più confezioni nostre) e lo script che le prepara |
 | `src/engine/` | Il **motore**: ottimizzazione, prezzi, negozi (`places.ts`), ricette (`kitchen.ts`), con test golden |
 | `src/cloud/api.ts` | Collegamento a Supabase e OpenStreetMap |
-| `src/components/` | Mappa (`TileMap`), loghi (`BrandLogo`), posizione (`LocationControl`, `AutoLocation`), notifiche (`PushSetup`, `NotifySettings`), aggiornamenti (`AppUpdates`) |
+| `src/components/` | Mappa (`TileMap`), loghi (`BrandLogo`), posizione (`LocationControl`, `AutoLocation`), notifiche (`PushSetup`, `NotifySettings`), aggiornamenti (`AppUpdates`), lista a card (`ShoppingList`), ricerca (`ProductSearch`), gruppi (`GroupList`, `GroupSheet`, `GroupAccounts`, `GroupReceipt`), inviti (`InviteHandler`, `FamilyInvites`), `HelpSheet`, `QtyStepper`, `DatePicker`, `ProfileSection` |
+| `src/shopRules.ts` | Regole della spesa in corso (chi può smarcare, attese delle richieste) |
 | `src/push.ts` | Registrazione del telefono per le notifiche |
 | `src/store.tsx` | Preferenze e stato dell'app |
 | `worker/index.js` | Il Worker Cloudflare (server aggiornamenti) |
@@ -36,4 +43,4 @@ Il motore originale in Python (FastAPI). Serve per la **modalità locale** (`Avv
 
 ## supabase/
 
-`schema.sql` più le patch numerate (`patch_001` … `patch_005`) e le funzioni `functions/collega` e `functions/notifica`.
+`schema.sql` più le patch numerate (`patch_001` … `patch_019`), le prove SQL in `tests/` e le funzioni `functions/collega` e `functions/notifica`. Vedi [Database](Database).

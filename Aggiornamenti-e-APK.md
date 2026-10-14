@@ -7,7 +7,7 @@ flowchart TD
   C["Modifica al codice"] --> Q{"Cambia la parte<br/>nativa?<br/><i>permessi, notifiche,<br/>librerie native, icona</i>"}
   Q -->|"No · quasi sempre"| OTA["git push su GitHub"]
   OTA --> CF["Cloudflare ricostruisce<br/>(~3 minuti)"]
-  CF --> APP["L'app scarica in sottofondo<br/>banner <b>Riavvia</b>"]
+  CF --> APP["L'app scarica in sottofondo<br/>riga <b>Novità pronte · Ora</b>"]
   Q -->|"Sì · raramente"| B["build.bat sul PC<br/>nuovo APK firmato"]
   B --> R["APK sul ramo <code>apk</code><br/>+ <code>android-latest.json</code>"]
   R --> BAN["Nell'app: banner<br/><b>Nuova versione · Scarica</b>"]
@@ -21,7 +21,10 @@ flowchart TD
 ## Aggiornamento automatico (OTA)
 
 - Protocollo `expo-updates`, servito dal Worker Cloudflare su `/api/ota/manifest`.
-- L'app controlla al massimo ogni 2 minuti; quando l'aggiornamento è pronto mostra **Riavvia**.
+- Il pacchetto è **compresso** (brotli, ~1-2 MB) e i dati grandi stanno fuori dal codice.
+- L'app controlla all'apertura e al ritorno nell'app, al massimo ogni 2 minuti, e scarica in sottofondo.
+- Quando è pronto compare in fondo una riga discreta **Novità pronte · Ora**; altrimenti si applica da sola alla prossima apertura o quando torni nell'app dopo almeno un minuto fuori.
+- Più pubblicazioni ravvicinate: il telefono prende l'ultima al controllo successivo (se non arriva: lasciare l'app aperta 30 secondi, poi chiuderla e riaprirla).
 - Gli aggiornamenti valgono solo per gli APK con lo stesso **`runtimeVersion`** (oggi `"2"`, in `frontend/app.json`). Quando si cambia la parte nativa si alza il numero e serve un APK nuovo.
 - **Emergenza**: in `frontend/wrangler.jsonc` mettere `"OTA_MODE": "rollback"` → le app tornano alla versione dentro l'APK.
 
