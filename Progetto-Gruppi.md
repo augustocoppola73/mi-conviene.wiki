@@ -121,3 +121,14 @@ Chi entra con l'invito a un **gruppo** senza aver mai usato l'app per sé (lista
 - **Usa l'app completa** (gratis, un tocco) sblocca tutto; gruppi e liste restano.
 
 I ruoli stanno in `frontend/src/features.ts` (`completo`, `partecipante`): per aggiungerne altri basta toccare `FEATURES` e `LOCKED`. Il modello economico (gratis, Premium, pubblicità) è una decisione separata.
+
+## Novità (20 ottobre 2026)
+
+- **✨ Organizza la festa** (#46): tipo di evento + adulti e bambini → lista con le quantità (bambini mezza porzione, niente alcolici); «Ricalcola la festa» aggiorna solo la differenza, conta quello già preso e avvisa se un prodotto lo prende un altro. Anche nella lista personale (#67).
+- **💰 Cassa comune** (#47): budget in tutto o a testa; speso/budget, a testa finora, stima della lista da comprare, avviso se uno scontrino fa sforare.
+- **🎒 Da portare** (#50): righe che non si comprano, «Lo porto io», idee per tipo di festa, valore facoltativo nei conti.
+- **Pareggi confermati** (#56): chi dà tocca «Ho dato» (da confermare), chi riceve «Ricevuto» o «Confermo» / «Non li ho». Mai più del debito, solo tra persone dei conti.
+- **Chi esce resta nei conti** come «Nome (uscito)»; prima di uscire l'app avvisa se hai soldi da dare o avere (#57).
+- **Rientro con l'ok** (#58): «Sono Luca, rientro» è una richiesta; nella lista del gruppo il proprietario vede «Sì, è lui / Non è lui». Nessuno si conferma da solo.
+- **Nomi** (#74): chi entra con l'invito scrive il suo nome; mai la parte dell'email.
+- **La famiglia** non usa più Invia/Scarica: ha la **lista di casa** in diretta (#91).
